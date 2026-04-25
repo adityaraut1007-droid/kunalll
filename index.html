@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+}
+
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    z-index: 999;
+}
+
+.login-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    width: 200px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#main {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+h1 { font-size: 2.5rem; }
+
+.card {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 4px solid white;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.box {
+    max-width: 500px;
+    margin: 15px auto;
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+.surprise-btn {
+    margin-top: 20px;
+    background: white;
+    color: #ff4d6d;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 20px;
+}
+</style></head><body><div id="lockScreen">
+    <div class="login-box">
+        <h2>🔐 Enter Password</h2>
+        <p>Hint: priyas nickname 😉</p>
+        <input type="password" id="password">
+        <br>
+        <button onclick="checkPassword()">Unlock ❤️</button>
+        <p id="error"></p>
+    </div>
+</div><div id="main">
+    <h1>Happy Birthday 🎂❤️</h1>
+    <p>From your Kunnuu 💖</p><div class="card">
+    <img src="photo1.jpg">
+</div>
+
+<!-- MESSAGE 1 -->
+<div class="box" id="msg1">
+    Baby, there are three dates that are very special to me.<br><br>
+    The first is 11th December 2025 — that’s the day we talked for the first time on chat.<br>
+    The second is 1st January 2026 — I don’t even need to explain why that one is special.<br>
+    And the last, and the most special of all, is 25th May — your birthday. I’ve been waiting for this day the most… my bubu’s birthday.<br><br>
+    Happiest birthday, bubu 🎂<br>
+    I pray to God that all your dreams come true, and that I get to be a part of your life. Stay happy always.
+</div>
+
+<!-- MESSAGE 2 -->
+<div class="box" id="msg2">
+    Happiest birthday, my girl ❤️<br><br>
+    Happy Birthday, my love ❤️ On this special day, I just want to remind you how incredibly important you are to me. You are not just my girlfriend, you are my happiness, my peace, and the most beautiful part of my life. Ever since you came into my world, everything feels brighter and more meaningful. Your smile has the power to fix my worst days, and your presence makes even the simplest moments feel unforgettable. I truly feel lucky to have someone like you who understands me, supports me, and stands by me no matter what. You have such a pure heart, such a kind soul, and such a wonderful way of making everyone around you feel special—and I’m the luckiest one to experience that love every day.<br><br>
+    On your birthday, I wish you endless happiness, success in everything you dream of, and a life filled with love and positivity. I hope all your wishes come true and you achieve everything your heart desires. You deserve all the good things in this world because you are genuinely such an amazing person. Thank you for being my strength when I feel weak, my smile when I feel low, and my reason to keep going. I promise to always stand by you, support you, and make you feel loved every single day. No matter what happens, I will always be there for you. Once again, happy birthday to the most special person in my life—I love you more than words can ever express 💖✨
+</div>
+
+<button class="surprise-btn" onclick="showSurprise()">Click for Surprise 🎁</button>
+
+<div id="surprise">
+    💖 You are my forever happiness ❤️
+</div>
+
+</div><script>
+function checkPassword() {
+    if(document.getElementById("password").value === "pilluu") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("main").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong password 😢";
+    }
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+</script></body>
+</html>
